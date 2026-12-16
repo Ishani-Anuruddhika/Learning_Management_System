@@ -15,14 +15,6 @@ npm install
 npm run dev               # http://localhost:3000
 ```
 
-## 4. Make a teacher
-Anyone who registers is a **student**. After registering, run in the SQL Editor:
-```sql
-update profiles set role = 'teacher'
-where id = (select id from auth.users where email = 'you@example.com');
-```
-Sign in again to see **Teacher studio** (create courses, add lessons, upload PDFs/videos to Supabase Storage).
-
 ## API
 | Method | Path | Access |
 |---|---|---|
@@ -39,6 +31,4 @@ Sign in again to see **Teacher studio** (create courses, add lessons, upload PDF
 | POST | /api/lessons/:id/toggle | enrolled student |
 | GET | /api/me/state | user |
 
-## Deploy notes
-- Frontend → Vercel (set `NEXT_PUBLIC_API_URL`). Backend → Render/Railway (set env vars, `FRONTEND_URL` = your Vercel URL).
-- Never expose `SUPABASE_SERVICE_ROLE_KEY` to the frontend.
+
